@@ -170,8 +170,8 @@ consistent with Lemma 3.2 while quantifying its slack — a strictly stronger st
 ### Exact reproduction
 
 ```bash
-git clone https://github.com/MachineLearning-Nerd/icml26-repro-puNfWfBFNT-causal-representation-learning-with-optimal-compression-and-complex-treatmen
-cd icml26-repro-puNfWfBFNT-*
+git clone https://github.com/MachineLearning-Nerd/icml26-causal-representation-optimal-compression-audit
+cd icml26-causal-representation-optimal-compression-audit
 git checkout 5d6bdf5
 pip install uv && uv run python verify_all.py          # the fixed run command, unchanged across nodes
 ```
@@ -179,7 +179,7 @@ pip install uv && uv run python verify_all.py          # the fixed run command, 
 | Item | Value |
 |---|---|
 | Verifier | `verifiers/claim1_lemma32_proof.py` |
-| Git SHA | `5d6bdf5` (branch `orx/claims-1-and-6-corrected-proof-certificate-de-ci`) |
+| Source branch | `audit/claims-1-6-proof-certificates` (historical pre-normalization snapshot; see [branch audit](../../BRANCH_AUDIT.md)) |
 | Seed | `RNG_SEED = 20260731` (deterministic; `numpy.random.default_rng`) |
 | Grid | `K ∈ {2,3,4,6,8,12,20}`, 400 configs × 200 units each |
 | Environment | Python 3.12, pinned via `uv.lock`; numpy, scipy, sympy |

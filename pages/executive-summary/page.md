@@ -24,7 +24,7 @@ change the retained score.
 | Cloud cost | $0 for this release | Not estimated |
 | Live baseline | C1 toy, C2 inconclusive, C3 verified, C4 inconclusive, C5 toy, C6 toy = 5/12 | Only a future live judgment can bank improvements |
 
-Provenance: [paper](https://arxiv.org/html/2603.11907), [public reproduction repository](https://github.com/MachineLearning-Nerd/icml26-repro-puNfWfBFNT-causal-representation-learning-with-optimal-compression-and-complex-treatmen), [existing Hugging Face Space](https://huggingface.co/spaces/DineshAI/puNfWfBFNT). No model, dataset, Bucket, or Hugging Face Job was created for the new audit.
+Provenance: [paper](https://arxiv.org/html/2603.11907), [public reproduction repository](https://github.com/MachineLearning-Nerd/icml26-causal-representation-optimal-compression-audit), [existing Hugging Face Space](https://huggingface.co/spaces/DineshAI/puNfWfBFNT). No model, dataset, Bucket, or Hugging Face Job was created for the new audit.
 
 ---
 <!-- trackio-cell

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "title": "Causal Representation Learning with Optimal Compression under Complex Treatments",
+    "arxiv": "2603.11907",
+    "version": "v2",
+    "openreview": "puNfWfBFNT",
+    "authors": ["Wanting Liang", "Haoang Chi", "Zhiheng Zhang"]
+  },
+  "overall_status": "PARTIAL_REPRODUCTION",
+  "direct_author_code_reproduction": false,
+  "falsifications_claimed": false,
+  "claims": [
+    {
+      "id": "C1",
+      "paper_claim": "Lemma 3.2 multi-treatment generalization decomposition",
+      "audit_status": "PARTIAL_SUPPORT",
+      "raw_verdicts": [
+        {"producer": "evidence/claim-1/claim1_trained_tv.py", "verdict": "VERIFIED"},
+        {"producer": "evidence/claim-1/claim1_trained_repr.py", "verdict": "BLOCKED"}
+      ],
+      "evidence": [
+        "evidence/claim-1/claim1_trained_tv.json",
+        "evidence/claim-1/check_claim1_trained_tv.py",
+        "verifiers/claim1_lemma32_proof.py",
+        "verifiers/claim1_steps234.py"
+      ],
+      "interpretation": "A bounded trained-representation construction and proof-step checks pass; the paper's universal schematic constants and complete neural experiment are not reproduced."
+    },
+    {
+      "id": "C2",
+      "paper_claim": "Theorem 3.5 finite-sample deviation of the estimated balancing weight",
+      "audit_status": "CONDITIONAL_CONSTRUCTION_ONLY",
+      "raw_verdicts": [{"producer": "evidence/claim-2-4/claim24_assumption_satisfying.py", "verdict": "VERIFIED"}],
+      "evidence": [
+        "evidence/claim-2-4/result.json",
+        "evidence/claim-2-4/check_claim24_assumption_satisfying.py",
+        "pages/claim-2/page.md"
+      ],
+      "interpretation": "The declared bounded profile-score construction satisfies its assumptions; this is not a direct audit of the paper's neural experiment."
+    },
+    {
+      "id": "C3",
+      "paper_claim": "Treatment Aggregation has O(1) complexity in K and K-independent deviation scaling",
+      "audit_status": "FINITE_PROXY_SUPPORT",
+      "raw_verdicts": [{"producer": "verifiers/claim3_hsic_o1.py", "verdict": "VERIFIED_REPORTED"}],
+      "evidence": ["verifiers/claim3_hsic_o1.py", "src/strategies.py", "pages/claim-3/page.md"],
+      "interpretation": "Operation counts and a synthetic fixed-representation run support the implementation-level scaling story; raw historical artifacts are not tracked."
+    },
+    {
+      "id": "C4",
+      "paper_claim": "Theorem 3.8 and Corollary 3.9 variance scaling and asymptotic normality",
+      "audit_status": "CONDITIONAL_CONSTRUCTION_ONLY",
+      "raw_verdicts": [{"producer": "evidence/claim-2-4/claim24_assumption_satisfying.py", "verdict": "VERIFIED"}],
+      "evidence": [
+        "evidence/claim-2-4/result.json",
+        "evidence/claim-2-4/check_claim24_assumption_satisfying.py",
+        "pages/claim-4/page.md"
+      ],
+      "interpretation": "The algebraic variance identity is reproduced under an explicit positive-dependence construction; the paper-specific estimator route remains blocked."
+    },
+    {
+      "id": "C5",
+      "paper_claim": "At K=20, pairwise PEHE degrades while aggregation remains near the paper's scale",
+      "audit_status": "BLOCKED",
+      "raw_verdicts": [{"producer": "evidence/claim-5/claim5_k20_fixed.py", "verdict": "BLOCKED"}],
+      "evidence": ["evidence/claim-5/claim5_k20_fixed.json", "evidence/claim-5/claim5_k20_fixed.py", "pages/claim-5/page.md"],
+      "interpretation": "The K=4 scale-anchor gate failed, so the K=20 numeric thresholds were not used to claim reproduction."
+    },
+    {
+      "id": "C6",
+      "paper_claim": "Multi-Treatment CausalEGM supports high-dimensional generation and preserves geodesic treatment geometry",
+      "audit_status": "PARTIAL_GEODESIC_ONLY",
+      "raw_verdicts": [{"producer": "verifiers/claim6_geodesic_fixed.py", "verdict": "PARTIAL"}],
+      "evidence": ["verifiers/claim6_geodesic_fixed.py", "src/cf_generator.py", "pages/claim-6/page.md"],
+      "interpretation": "The geodesic subclaim is supported, but the direct generator loses to a per-angle-mean baseline; the conjunction is not established."
+    }
+  ]
+}

@@ -74,8 +74,8 @@ conclusion; it does not rewrite a failed assumption as evidence against the theo
 {"type": "markdown", "id": "cell_pu_c2_repro_20260802", "created_at": "2026-08-02T12:55:00+00:00", "title": "Reproduction and raw evidence"}
 -->
 ```bash
-git clone https://github.com/MachineLearning-Nerd/icml26-repro-puNfWfBFNT-causal-representation-learning-with-optimal-compression-and-complex-treatmen
-cd icml26-repro-puNfWfBFNT-*
+git clone https://github.com/MachineLearning-Nerd/icml26-causal-representation-optimal-compression-audit
+cd icml26-causal-representation-optimal-compression-audit
 uv sync --frozen
 .venv/bin/python -m verifiers.claim24_assumption_satisfying
 .venv/bin/python -m verifiers.check_claim24_assumption_satisfying

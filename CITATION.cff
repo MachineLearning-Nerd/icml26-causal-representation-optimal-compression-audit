@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "ICML 2026 audit: Causal Representation Learning with Optimal Compression"
+message: "If you use this audit, please cite the paper and this repository."
+type: software
+authors:
+  - name: MachineLearning-Nerd
+    email: 37579156+MachineLearning-Nerd@users.noreply.github.com
+    affiliation: Independent reproduction project
+repository-code: https://github.com/MachineLearning-Nerd/icml26-causal-representation-optimal-compression-audit
+url: https://github.com/MachineLearning-Nerd/icml26-causal-representation-optimal-compression-audit
+abstract: >-
+  Paper-first evidence ledger and reproduction audit for Causal Representation Learning
+  with Optimal Compression under Complex Treatments (arXiv:2603.11907).
+keywords:
+  - ICML 2026
+  - causal representation learning
+  - multi-treatment causal inference
+  - reproduction audit
+  - Treatment Aggregation
+version: 1.0.0
+date-released: 2026-08-16
+references:
+  - type: article
+    authors:
+      - family-names: Liang
+        given-names: Wanting
+      - family-names: Chi
+        given-names: Haoang
+      - family-names: Zhang
+        given-names: Zhiheng
+    title: "Causal Representation Learning with Optimal Compression under Complex Treatments"
+    year: 2026
+    journal: arXiv preprint arXiv:2603.11907
+    doi: 10.48550/arXiv.2603.11907
+    url: https://arxiv.org/abs/2603.11907

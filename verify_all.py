@@ -24,7 +24,7 @@ _THREAD_INFO = _configure_threads()
 
 from verifiers.common import save_json, log, system_info, ARTIFACTS_DIR
 
-# This node (orx/closed-form-profile) tests one decision: does the profile criterion of
+# This audit node (audit/closed-form-profile) tests one decision: does the profile criterion of
 # eq. (8)/(9) admit an INTERIOR minimiser with positive curvature -- i.e. do Assumptions
 # 3.4(i) and 3.7(i) actually hold?  Theorems 3.5 and 3.8 are conditional on that, and the
 # previously judged run measured them in cells where it fails.  Claim 3 re-runs unchanged as
