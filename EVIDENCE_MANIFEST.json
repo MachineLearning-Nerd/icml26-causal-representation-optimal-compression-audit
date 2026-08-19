@@ -1,11 +1,13 @@
 {
   "files": {
     "AUTHOR_THANK_YOU.md": "504bee9511a3a396113bef15e6c0d80b3249134b5a612b6053b3000af4b9c21c",
+    "AUTONOMOUS_STATE.json": "a6deacba6a381fe3f0585de4ac20c22397d45ae4dc055582641d756bc0d5a4cd",
     "BRANCH_AUDIT.md": "adef1bc2d8b1bf4dd45551aa6f3135c892f2e0b55b0060668f41bd81c1bbcee5",
     "CITATION.cff": "d832905acf651e0ec56ff44660cf93d8174498624febf4972fd5e21f6b24c00e",
     "CLAIM_EVIDENCE.md": "55556db21a3707d9c4ab7d49d5c2ee6d2c7ab5dd1e6c9a307fec42ab62dc6290",
     "ENVIRONMENT.md": "dcc5fb91616966d4a963e8c5960885fd6989af9bf5eebf3b41cf3ae1b5abddec",
-    "README.md": "6510d2400012ce9ace6d45d7d2e4da8eb2195876de1c6c835dd50e88cdd24125",
+    "README.md": "777978800dbdd0e3ec3a5d7c4616e9227629ba67671c72e0070e5a6701c32f3c",
+    "REPORT.md": "9ee35bcd9e6bd2a37ef02eb5eb27775c57eccc059642e83f63bfedeba663c152",
     "SOURCE_AUDIT.md": "5e3234934956abdafe27fd1ff309f44f63217fb08ea6f615d93dd667a466e19c",
     "STATUS.md": "2da0a86ddbf683c818d167866607d210b6bfe2c66eae248270c0eeebf73071cb",
     "claims.json": "f2501e175cc7f10463b9f9442456ae65e6097631960e9da6d3f4ed0de71d1f9b",
@@ -30,7 +32,8 @@
     "uv.lock": "a8f87817991a1c4aab64aedc3617824f5010b7e9ef3d4dd91ed2f758c728a0c8",
     "verifiers/claim3_hsic_o1.py": "5edbc0469b712def0e9aa47627d0b11d50f184af884ba1f6bb619c84a0dbf182",
     "verifiers/claim6_geodesic_fixed.py": "12ede2c51a6f39e778ba625110aa8c80272476b63cb25eb3715c408eb53cefb4",
-    "verify_final.py": "512eed7757bfd2132c690b3a4ce4c16c08edbefa1ecf4be75072b5a533a52672"
+    "verify_final.py": "470d0ab8d1a6628a5e7a27b9522f36a726ef6cb6089e18ea0268e2e39db04907",
+    "reproduction_verdicts.json": "5fc9f4aa06481ee2340b49c09fa71fad045e2d557246d1903ea25e2e8334fac8"
   },
   "purpose": "current repository audit surface; excludes ignored historical run artifacts",
   "schema_version": 1

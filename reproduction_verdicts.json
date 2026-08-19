@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "repository": "MachineLearning-Nerd/icml26-causal-representation-optimal-compression-audit",
+  "paper": {
+    "title": "Causal Representation Learning with Optimal Compression under Complex Treatments",
+    "arxiv": "2603.11907v2",
+    "openreview": "puNfWfBFNT",
+    "authors": ["Wanting Liang", "Haoang Chi", "Zhiheng Zhang"]
+  },
+  "overall_verdict": "PARTIAL_REPRODUCTION",
+  "publication_allowed": false,
+  "claims": [
+    {
+      "id": "C1",
+      "status": "PARTIAL_SUPPORT",
+      "scope": "Trained TV construction and proof-step checks pass; universal schematic constants and the complete neural experiment are not reproduced.",
+      "evidence": ["evidence/claim-1/claim1_trained_tv.json", "verifiers/claim1_lemma32_proof.py"]
+    },
+    {
+      "id": "C2",
+      "status": "CONDITIONAL_CONSTRUCTION_ONLY",
+      "scope": "The bounded profile-score construction satisfies the declared finite assumptions; the original neural estimator route remains blocked.",
+      "evidence": ["evidence/claim-2-4/result.json", "evidence/claim-2-4/check_claim24_assumption_satisfying.py"]
+    },
+    {
+      "id": "C3",
+      "status": "FINITE_PROXY_SUPPORT",
+      "scope": "Operation-count and synthetic fixed-representation evidence support the implementation-level scaling story; raw historical artifacts are not tracked.",
+      "evidence": ["verifiers/claim3_hsic_o1.py", "src/strategies.py"]
+    },
+    {
+      "id": "C4",
+      "status": "CONDITIONAL_CONSTRUCTION_ONLY",
+      "scope": "The variance identity and diagnostics pass under the explicit positive-dependence construction; the paper-specific estimator route remains blocked.",
+      "evidence": ["evidence/claim-2-4/result.json", "pages/claim-4/page.md"]
+    },
+    {
+      "id": "C5",
+      "status": "BLOCKED",
+      "scope": "The K=4 scale-anchor gate failed, so the K=20 numeric thresholds were not used to claim reproduction.",
+      "evidence": ["evidence/claim-5/claim5_k20_fixed.json", "evidence/claim-5/claim5_k20_fixed.py"]
+    },
+    {
+      "id": "C6",
+      "status": "PARTIAL_GEODESIC_ONLY",
+      "scope": "Random-init cyclic geometry and a tree midpoint test support the geodesic subclaim; the trained generator loses to a per-angle-mean baseline.",
+      "evidence": ["verifiers/claim6_geodesic_fixed.py", "src/cf_generator.py"]
+    }
+  ],
+  "limitations": [
+    "This is not a direct reproduction of the authors' neural implementation or full paper-scale experiments.",
+    "Conditional constructions and finite proxies do not establish universal theorem quantifiers.",
+    "C5 remains blocked by the unresolved K=4 scale anchor.",
+    "C6 does not establish the full generation-and-geometry conjunction.",
+    "No external score or author endorsement is claimed."
+  ]
+}

@@ -40,7 +40,9 @@ The table separates a producer’s raw label from this repository’s conservati
 - `evidence/` — tracked raw JSON/CSV outputs and independent checkers for the newer C1 and C2/C4 audits, plus the C5 adjudication.
 - `pages/` and `publish/` — the detailed experiment log and historical publication pages, including negative controls and scope disclosures.
 - `reports/full_repro/report.md` — the concise report corresponding to the current audit ledger.
-- `claims.json` — machine-readable claim-to-evidence map.
+- `REPORT.md` — the final scoped verdict and publication boundary.
+- `claims.json` and `reproduction_verdicts.json` — machine-readable claim-to-evidence and final verdict records.
+- `AUTONOMOUS_STATE.json` — durable checkpoint for the repository audit state and next action.
 - `EVIDENCE_MANIFEST.json` — hashes for the files that define the current audit surface.
 - `verify_final.py` — fail-closed repository-state verifier.
 

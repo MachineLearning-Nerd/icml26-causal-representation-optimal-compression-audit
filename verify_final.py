@@ -29,10 +29,22 @@ REQUIRED_FILES = {
     "BRANCH_AUDIT.md",
     "SOURCE_AUDIT.md",
     "ENVIRONMENT.md",
+    "REPORT.md",
     "AUTHOR_THANK_YOU.md",
     "CITATION.cff",
     "claims.json",
+    "reproduction_verdicts.json",
+    "AUTONOMOUS_STATE.json",
     "EVIDENCE_MANIFEST.json",
+    "verify_final.py",
+}
+EXPECTED_CLAIM_STATUSES = {
+    "C1": "PARTIAL_SUPPORT",
+    "C2": "CONDITIONAL_CONSTRUCTION_ONLY",
+    "C3": "FINITE_PROXY_SUPPORT",
+    "C4": "CONDITIONAL_CONSTRUCTION_ONLY",
+    "C5": "BLOCKED",
+    "C6": "PARTIAL_GEODESIC_ONLY",
 }
 
 
@@ -56,8 +68,32 @@ def main() -> int:
             fail("claims.json has the wrong overall status", failures)
         if len(claims.get("claims", [])) != 6:
             fail("claims.json must contain exactly six claims", failures)
+        statuses = {row.get("id"): row.get("audit_status") for row in claims.get("claims", [])}
+        if statuses != EXPECTED_CLAIM_STATUSES:
+            fail(f"claims.json statuses differ: {statuses}", failures)
     except Exception as exc:
         fail(f"claims.json is not valid: {exc}", failures)
+
+    try:
+        verdicts = json.loads((ROOT / "reproduction_verdicts.json").read_text())
+        if verdicts.get("overall_verdict") != "PARTIAL_REPRODUCTION" or verdicts.get("publication_allowed") is not False:
+            fail("reproduction_verdicts.json has the wrong publication boundary", failures)
+        statuses = {row.get("id"): row.get("status") for row in verdicts.get("claims", [])}
+        if statuses != EXPECTED_CLAIM_STATUSES:
+            fail(f"reproduction verdict statuses differ: {statuses}", failures)
+    except Exception as exc:
+        fail(f"reproduction_verdicts.json is not valid: {exc}", failures)
+
+    try:
+        state = json.loads((ROOT / "AUTONOMOUS_STATE.json").read_text())
+        if state.get("phase") != "published_and_verified":
+            fail("autonomous state is not published_and_verified", failures)
+        if state.get("overall_verdict") != "PARTIAL_REPRODUCTION" or state.get("publication_allowed") is not False:
+            fail("autonomous state has the wrong publication boundary", failures)
+        if state.get("branch_count") != len(EXPECTED_BRANCHES):
+            fail("autonomous state branch count differs", failures)
+    except Exception as exc:
+        fail(f"AUTONOMOUS_STATE.json is not valid: {exc}", failures)
 
     try:
         manifest = json.loads((ROOT / "EVIDENCE_MANIFEST.json").read_text())
@@ -74,6 +110,9 @@ def main() -> int:
 
     if FINAL_REPO not in (ROOT / "README.md").read_text():
         fail("README does not point to the final repository URL", failures)
+    report = (ROOT / "REPORT.md").read_text()
+    if "PARTIAL_REPRODUCTION" not in report or "publication_allowed" not in report:
+        fail("REPORT.md does not state the final publication boundary", failures)
     if "orx/" in (ROOT / "BRANCH_AUDIT.md").read_text() and "Historical branch" not in (ROOT / "BRANCH_AUDIT.md").read_text():
         fail("branch audit contains an unexplained orx reference", failures)
 
